@@ -1,0 +1,62 @@
+import { useEffect, useState } from "react";
+import { getCurrentUser, signIn, signOut } from "@/services/auth";
+
+export function useAuth() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    getCurrentUser()
+      .then((currentUser) => {
+        if (active) setUser(currentUser);
+      })
+      .catch((requestError) => {
+        if (active && requestError.response?.status !== 401) {
+          setError("Could not connect to the sign-in service. Check the API and try again.");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function login(email, password) {
+    setError("");
+    setSubmitting(true);
+
+    try {
+      const signedInUser = await signIn(email, password);
+      setUser(signedInUser);
+      return true;
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.message ||
+        "Could not sign in. Check your connection and try again."
+      );
+      return false;
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function logout() {
+    setError("");
+
+    try {
+      await signOut();
+      setUser(null);
+    } catch {
+      setError("Could not sign out. Please try again.");
+    }
+  }
+
+  return { user, loading, submitting, error, login, logout };
+}
