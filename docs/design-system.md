@@ -1,5 +1,5 @@
 # IT Asset & Equipment Management System — UI Design System
-**Version:** 2.0 | **Author:** Durgesh Gupta | **Stack:** React, Vite, TypeScript, Tailwind, shadcn/ui, Lucide
+**Version:** 2.0 | **Author:** Durgesh Gupta | **Stack:** React, Vite, JavaScript, Tailwind, shadcn/ui, Lucide
 ## 1. Design Goals
 - Clean, professional, enterprise SaaS interface.
 - Prioritize clarity, hierarchy, workflow efficiency, and readability.
