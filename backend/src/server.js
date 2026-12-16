@@ -4,8 +4,15 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import cookieParser from "cookie-parser";
 
 import { pool } from "./config/db.js";
+
+import authRoutes from "./routes/auth.routes.js";
+
+import { authenticate } from "./middleware/authenticate.js";
+import { authorizeRoles } from "./middleware/authorizeRoles.js";
+
 
 const app = express();
 
@@ -20,6 +27,7 @@ app.use(
 );
 
 app.use(express.json());
+app.use(cookieParser());
 app.use(morgan("dev"));
 
 
@@ -31,7 +39,8 @@ app.get("/api/health", (req, res) => {
 });
 
 
-app.get("/api/health/db", async (req, res) => {
+
+app.get("/api/health/db", async (req, res, next) => {
     try {
         const result = await pool.query(`
       SELECT
@@ -45,14 +54,57 @@ app.get("/api/health/db", async (req, res) => {
             data: result.rows[0],
         });
     } catch (error) {
-        console.error("Database connection failed:", error);
-
-        res.status(500).json({
-            success: false,
-            message: "Database connection failed",
-        });
+        next(error);
     }
 });
+
+
+
+app.use("/api/auth", authRoutes);
+
+
+
+app.get(
+    "/api/admin/check",
+    authenticate,
+    authorizeRoles("ADMIN"),
+    (req, res) => {
+        res.status(200).json({
+            success: true,
+            message: "Welcome Admin! You have access.",
+            user: {
+                name: req.user.full_name,
+                roles: req.user.roles,
+            },
+        });
+    }
+);
+
+
+
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: "API route not found.",
+    });
+});
+
+
+
+app.use((error, req, res, next) => {
+    console.error("Server error:", error);
+
+    if (res.headersSent) {
+        return next(error);
+    }
+
+    res.status(500).json({
+        success: false,
+        message: "Internal server error.",
+    });
+});
+
+
 
 const PORT = Number(process.env.PORT) || 5000;
 

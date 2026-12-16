@@ -1,13 +1,7 @@
-import { Button } from "@/components/ui/button";
-import './App.css'
+import AuthPage from "@/features/auth/AuthPage";
 
 function App() {
-  return (
-    <div>
-      <Button>Click Me</Button>
-    </div>
-  );
-  
+  return <AuthPage />;
 }
 
-export default App
+export default App;
