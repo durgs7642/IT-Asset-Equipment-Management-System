@@ -1,10 +1,23 @@
+import { useState } from "react";
 import { useAuth } from "./useAuth";
 import LoginForm from "./components/LoginForm";
+import RegisterForm from "./components/RegisterForm";
 import SignedInPanel from "./components/SignedInPanel";
 import "./auth.css";
 
 function AuthPage() {
-  const { user, loading, submitting, error, login, logout } = useAuth();
+  const [showRegistration, setShowRegistration] = useState(false);
+  const { user, loading, submitting, error, notice, login, register, logout } = useAuth();
+
+  async function handleRegistration(fullName, email, password) {
+    const registered = await register(fullName, email, password);
+
+    if (registered) {
+      setShowRegistration(false);
+    }
+
+    return registered;
+  }
 
   if (loading) {
     return (
@@ -24,11 +37,24 @@ function AuthPage() {
     );
   }
 
+  if (showRegistration) {
+    return (
+      <RegisterForm
+        error={error}
+        submitting={submitting}
+        onSubmit={handleRegistration}
+        onShowLogin={() => setShowRegistration(false)}
+      />
+    );
+  }
+
   return (
     <LoginForm
       error={error}
       submitting={submitting}
+      notice={notice}
       onSubmit={login}
+      onShowRegistration={() => setShowRegistration(true)}
     />
   );
 }

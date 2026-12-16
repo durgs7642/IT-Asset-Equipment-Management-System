@@ -24,6 +24,15 @@ export async function signIn(email, password) {
     return normalizeUser(response.data.user);
 }
 
+export async function register(fullName, email, password) {
+    const response = await api.post("/auth/register", {
+        full_name: fullName,
+        email,
+        password,
+    });
+    return response.data;
+}
+
 export async function signOut() {
     await api.post("/auth/logout");
 }

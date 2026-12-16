@@ -122,11 +122,38 @@
   line-height: 1.5;
 }
 
+.auth-success {
+  margin: -12px 0 20px;
+  color: var(--color-success, #15803d);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .auth-help {
   margin: 24px 0 0;
   color: var(--muted-foreground);
   font-size: 13px;
   text-align: center;
+}
+
+.auth-mode-switch {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-mode-switch:hover {
+  text-decoration: underline;
+}
+
+.auth-mode-switch:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .auth-loading {

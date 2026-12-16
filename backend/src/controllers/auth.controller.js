@@ -25,6 +25,103 @@ const loginSchema = z.object({
         ),
 });
 
+const registerSchema = z.object({
+    full_name: z.string()
+        .trim()
+        .min(1)
+        .max(160),
+
+    email: z.string()
+        .trim()
+        .email()
+        .max(254),
+
+    password: z.string()
+        .min(8)
+        .refine(
+            (value) => Buffer.byteLength(value, "utf8") <= 72,
+            "Password must not exceed 72 UTF-8 bytes."
+        ),
+});
+
+export const register = async (req, res, next) => {
+    const validation = registerSchema.safeParse(req.body);
+
+    if (!validation.success) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid registration data.",
+            errors: validation.error.flatten().fieldErrors,
+        });
+    }
+
+    const client = await pool.connect();
+    let transactionStarted = false;
+
+    try {
+        const roleResult = await client.query(
+            "SELECT id FROM roles WHERE code = $1 LIMIT 1",
+            ["EMPLOYEE"]
+        );
+
+        if (roleResult.rowCount === 0) {
+            return res.status(503).json({
+                success: false,
+                message: "Registration is unavailable. Please contact an administrator.",
+            });
+        }
+
+        const passwordHash = await bcrypt.hash(validation.data.password, 12);
+        const email = validation.data.email.toLowerCase();
+
+        await client.query("BEGIN");
+        transactionStarted = true;
+
+        const userResult = await client.query(
+            `INSERT INTO users (full_name, email, password_hash)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (LOWER(email)) DO NOTHING
+             RETURNING id`,
+            [validation.data.full_name, email, passwordHash]
+        );
+
+        if (userResult.rowCount === 0) {
+            await client.query("ROLLBACK");
+            transactionStarted = false;
+
+            return res.status(409).json({
+                success: false,
+                message: "An account with this email already exists.",
+            });
+        }
+
+        await client.query(
+            `INSERT INTO user_roles (user_id, role_id)
+             VALUES ($1, $2)`,
+            [userResult.rows[0].id, roleResult.rows[0].id]
+        );
+
+        await client.query("COMMIT");
+        transactionStarted = false;
+
+        return res.status(201).json({
+            success: true,
+            message: "Account created. You can now sign in.",
+        });
+    } catch (error) {
+        if (transactionStarted) {
+            try {
+                await client.query("ROLLBACK");
+            } catch (rollbackError) {
+                console.error("Could not roll back registration:", rollbackError.message);
+            }
+        }
+
+        return next(error);
+    } finally {
+        client.release();
+    }
+};
 
 export const login = async (req, res, next) => {
     try {

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { getCurrentUser, signIn, signOut } from "@/services/auth";
+import { getCurrentUser, register as registerAccount, signIn, signOut } from "@/services/auth";
 
 export function useAuth() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -30,6 +31,7 @@ export function useAuth() {
 
   async function login(email, password) {
     setError("");
+    setNotice("");
     setSubmitting(true);
 
     try {
@@ -40,6 +42,26 @@ export function useAuth() {
       setError(
         requestError.response?.data?.message ||
         "Could not sign in. Check your connection and try again."
+      );
+      return false;
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function register(fullName, email, password) {
+    setError("");
+    setNotice("");
+    setSubmitting(true);
+
+    try {
+      const result = await registerAccount(fullName, email, password);
+      setNotice(result.message);
+      return true;
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.message ||
+        "Could not create your account. Check your connection and try again."
       );
       return false;
     } finally {
@@ -58,5 +80,5 @@ export function useAuth() {
     }
   }
 
-  return { user, loading, submitting, error, login, logout };
+  return { user, loading, submitting, error, notice, login, register, logout };
 }

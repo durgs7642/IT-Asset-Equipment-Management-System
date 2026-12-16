@@ -4,6 +4,7 @@ import {
     login,
     logout,
     getMe,
+    register,
 } from "../controllers/auth.controller.js";
 
 import { authenticate } from "../middleware/authenticate.js";
@@ -12,6 +13,12 @@ import { verifyClientOrigin } from "../middleware/verifyClientOrigin.js";
 
 
 const router = express.Router();
+
+router.post(
+    "/register",
+    verifyClientOrigin,
+    register
+);
 
 
 router.post(

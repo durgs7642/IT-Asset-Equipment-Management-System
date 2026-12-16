@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-function LoginForm({ error, submitting, onSubmit }) {
+function LoginForm({ error, notice, submitting, onSubmit, onShowRegistration }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -25,6 +25,7 @@ function LoginForm({ error, submitting, onSubmit }) {
         <p className="auth-eyebrow">IT ASSET MANAGEMENT</p>
         <h1 id="login-title">Welcome back</h1>
         <p className="auth-description">Sign in with your work account to continue.</p>
+        {notice && <p className="auth-success" role="status">{notice}</p>}
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="auth-field">
@@ -73,7 +74,12 @@ function LoginForm({ error, submitting, onSubmit }) {
           </Button>
         </form>
 
-        <p className="auth-help">Need access? Contact your system administrator.</p>
+        <p className="auth-help">
+          Don&apos;t have an account?{" "}
+          <button className="auth-mode-switch" type="button" onClick={onShowRegistration}>
+            Sign up
+          </button>
+        </p>
       </section>
     </main>
   );
