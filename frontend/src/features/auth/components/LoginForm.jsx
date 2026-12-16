@@ -21,7 +21,6 @@ function LoginForm({ error, notice, submitting, onSubmit, onShowRegistration }) 
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="login-title">
-        <div className="auth-brand-mark"><ShieldCheck aria-hidden="true" /></div>
         <p className="auth-eyebrow">IT ASSET MANAGEMENT</p>
         <h1 id="login-title">Welcome back</h1>
         <p className="auth-description">Sign in with your work account to continue.</p>

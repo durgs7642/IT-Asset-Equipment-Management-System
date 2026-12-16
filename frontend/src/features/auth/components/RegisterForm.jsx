@@ -22,7 +22,7 @@ function RegisterForm({ error, submitting, onSubmit, onShowLogin }) {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="register-title">
-        <div className="auth-brand-mark"><ShieldCheck aria-hidden="true" /></div>
+        
         <p className="auth-eyebrow">IT ASSET MANAGEMENT</p>
         <h1 id="register-title">Create your account</h1>
         <p className="auth-description">Register to access the IT asset management system.</p>
