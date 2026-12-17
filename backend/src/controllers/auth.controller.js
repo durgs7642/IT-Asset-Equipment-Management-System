@@ -38,6 +38,7 @@ const registerSchema = z.object({
             (value) => Buffer.byteLength(value, "utf8") <= 72,
             "Password must not exceed 72 UTF-8 bytes."
         ),
+    role: z.literal("EMPLOYEE").default("EMPLOYEE"),
 });
 
 export const register = async (req, res, next) => {
