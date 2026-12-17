@@ -1,13 +1,13 @@
 import { useState } from "react";
+import { Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import LoginForm from "../components/LoginForm";
 import RegisterForm from "../components/RegisterForm";
-import SignedInPanel from "../components/SignedInPanel";
 import "../auth.css";
 
 function AuthPage() {
   const [showRegistration, setShowRegistration] = useState(false);
-  const { user, loading, submitting, error, notice, login, register, logout } = useAuth();
+  const { user, loading, submitting, error, notice, login, register } = useAuth();
 
   async function handleRegistration(fullName, email, password, role) {
     const registered = await register(fullName, email, password, role);
@@ -28,13 +28,7 @@ function AuthPage() {
   }
 
   if (user) {
-    return (
-      <SignedInPanel
-        user={user}
-        error={error}
-        onSignOut={logout}
-      />
-    );
+    return <Navigate to="/dashboard" replace />;
   }
 
   if (showRegistration) {
