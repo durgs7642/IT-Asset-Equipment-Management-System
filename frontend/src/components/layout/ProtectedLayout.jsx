@@ -7,8 +7,11 @@ function ProtectedLayout() {
 
   if (loading) {
     return (
-      <main className="app-loading" aria-busy="true">
-        <span className="app-loading-indicator" aria-hidden="true" />
+      <main className="flex min-h-screen items-center justify-center gap-3 text-sm text-muted-foreground" aria-busy="true">
+        <span
+          className="size-4 animate-spin rounded-full border-2 border-border border-t-primary motion-reduce:animate-none"
+          aria-hidden="true"
+        />
         <p>Loading your workspace...</p>
       </main>
     );
