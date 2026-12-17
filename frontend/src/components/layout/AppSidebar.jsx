@@ -18,7 +18,7 @@ function AppSidebar({
     <aside
       className={cn(
         "fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width,transform] duration-200 motion-reduce:transition-none max-[900px]:w-64 max-[900px]:-translate-x-full",
-        collapsed && "w-[76px]",
+        collapsed && "w-19",
         mobileOpen && "max-[900px]:translate-x-0"
       )}
       aria-label="Main navigation"
@@ -30,7 +30,7 @@ function AppSidebar({
         )}
       >
         <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-          <PackageCheck aria-hidden="true" className="size-[19px]" />
+          <PackageCheck aria-hidden="true" className="size-4.75" />
         </span>
         <span className={cn("grid min-w-0 gap-0.5", collapsed && "hidden max-[900px]:grid")}>
           <strong>AssetDesk</strong>
@@ -38,7 +38,7 @@ function AppSidebar({
         </span>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-[18px]">
+      <nav className="flex-1 overflow-y-auto px-3 py-4.5">
         {groups.map((group) => (
           <section
             aria-label={group}
@@ -78,7 +78,7 @@ function AppSidebar({
                   title={collapsed ? label : undefined}
                   to={item.path}
                 >
-                  <Icon aria-hidden="true" className="size-[18px] shrink-0" />
+                  <Icon aria-hidden="true" className="size-4.5 shrink-0" />
                   <span className={cn(collapsed && "hidden max-[900px]:inline")}>{label}</span>
                 </NavLink>
               );

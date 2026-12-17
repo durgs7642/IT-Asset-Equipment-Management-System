@@ -34,16 +34,16 @@ function AppHeader({ title, user, roles, onOpenNavigation, onSignOut }) {
           aria-label="Open account menu"
           className="flex cursor-pointer list-none items-center gap-2.5 rounded-lg px-2 py-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 group-open:bg-muted [&::-webkit-details-marker]:hidden"
         >
-          <span className="grid size-[34px] shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold text-accent-foreground" aria-hidden="true">
+          <span className="grid size-8.5 shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold text-accent-foreground" aria-hidden="true">
             {getInitials(user.fullName)}
           </span>
-          <span className="grid max-w-[180px] gap-0.5 max-[520px]:hidden">
+          <span className="grid max-w-45 gap-0.5 max-[520px]:hidden">
             <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold text-foreground">
               {user.fullName}
             </strong>
             <small className="text-[11px] text-muted-foreground">{getRoleName(roles)}</small>
           </span>
-          <ChevronDown aria-hidden="true" className="size-[15px] text-muted-foreground max-[520px]:hidden" />
+          <ChevronDown aria-hidden="true" className="size-3.75 text-muted-foreground max-[520px]:hidden" />
         </summary>
         <div className="absolute right-0 top-[calc(100%+8px)] z-40 w-60 rounded-lg border border-border bg-popover p-2 shadow-lg">
           <p className="mx-2 my-1 mb-2 overflow-hidden text-ellipsis whitespace-nowrap text-xs text-muted-foreground">
