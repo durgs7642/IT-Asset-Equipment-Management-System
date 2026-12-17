@@ -1,6 +1,6 @@
 import { rateLimit } from "express-rate-limit";
 
-const windowMs = 15 * 60 * 1000;
+const windowMs = 5 * 60 * 1000;
 
 export const loginLimiter = rateLimit({
     windowMs,
