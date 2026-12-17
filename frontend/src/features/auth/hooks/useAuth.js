@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { getCurrentUser, register as registerAccount, signIn, signOut } from "@/services/auth";
+import {
+  getCurrentUser,
+  register as registerAccount,
+  signIn,
+  signOut,
+} from "../authApi";
 
 export function useAuth() {
   const [user, setUser] = useState(null);

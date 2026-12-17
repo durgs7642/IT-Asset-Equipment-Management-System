@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useAuth } from "./useAuth";
-import LoginForm from "./components/LoginForm";
-import RegisterForm from "./components/RegisterForm";
-import SignedInPanel from "./components/SignedInPanel";
-import "./auth.css";
+import { useAuth } from "../hooks/useAuth";
+import LoginForm from "../components/LoginForm";
+import RegisterForm from "../components/RegisterForm";
+import SignedInPanel from "../components/SignedInPanel";
+import "../auth.css";
 
 function AuthPage() {
   const [showRegistration, setShowRegistration] = useState(false);
