@@ -49,13 +49,13 @@ export function useAuth() {
     }
   }
 
-  async function register(fullName, email, password) {
+  async function register(fullName, email, password, role) {
     setError("");
     setNotice("");
     setSubmitting(true);
 
     try {
-      const result = await registerAccount(fullName, email, password);
+      const result = await registerAccount(fullName, email, password, role);
       setNotice(result.message);
       return true;
     } catch (requestError) {

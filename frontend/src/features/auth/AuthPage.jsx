@@ -9,8 +9,8 @@ function AuthPage() {
   const [showRegistration, setShowRegistration] = useState(false);
   const { user, loading, submitting, error, notice, login, register, logout } = useAuth();
 
-  async function handleRegistration(fullName, email, password) {
-    const registered = await register(fullName, email, password);
+  async function handleRegistration(fullName, email, password, role) {
+    const registered = await register(fullName, email, password, role);
 
     if (registered) {
       setShowRegistration(false);

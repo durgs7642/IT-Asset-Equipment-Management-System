@@ -1,18 +1,46 @@
 import { useState } from "react";
-import { Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
+const roleOptions = [
+  {
+    value: "ADMIN",
+    name: "Administrator",
+    description: "Manage users, departments, asset categories, permissions, and system settings.",
+    selectable: false,
+  },
+  {
+    value: "IT_MANAGER",
+    name: "IT Manager",
+    description: "Manage the complete asset inventory, approve allocation requests, and monitor asset status.",
+    selectable: false,
+  },
+  {
+    value: "IT_SUPPORT",
+    name: "IT Support Staff",
+    description: "Handle asset assignments, maintenance requests, repairs, and equipment returns.",
+    selectable: false,
+  },
+  {
+    value: "EMPLOYEE",
+    name: "Employee",
+    description: "View assigned assets, submit equipment requests, and report technical issues.",
+    selectable: true,
+  },
+];
 
 function RegisterForm({ error, submitting, onSubmit, onShowLogin }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [role, setRole] = useState("EMPLOYEE");
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const registered = await onSubmit(fullName, email, password);
+    const registered = await onSubmit(fullName, email, password, role);
 
     if (registered) {
       setPassword("");
@@ -82,6 +110,39 @@ function RegisterForm({ error, submitting, onSubmit, onShowLogin }) {
               </button>
             </div>
           </div>
+
+          <fieldset className="auth-role-field">
+            <legend className="auth-role-legend">Choose your role</legend>
+            <p className="auth-role-help">
+              Elevated roles are assigned by an administrator after registration.
+            </p>
+            <div className="auth-role-options">
+              {roleOptions.map((option) => (
+                <label
+                  className={`auth-role-option${option.selectable ? "" : " is-disabled"}`}
+                  htmlFor={`role-${option.value}`}
+                  key={option.value}
+                >
+                  <input
+                    id={`role-${option.value}`}
+                    type="radio"
+                    name="role"
+                    value={option.value}
+                    checked={role === option.value}
+                    disabled={!option.selectable}
+                    onChange={() => setRole(option.value)}
+                  />
+                  <span className="auth-role-copy">
+                    <span className="auth-role-name">{option.name}</span>
+                    <span className="auth-role-description">{option.description}</span>
+                    {!option.selectable && (
+                      <span className="auth-role-restriction">Admin assignment required</span>
+                    )}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
           {error && <p className="auth-error" role="alert">{error}</p>}
 

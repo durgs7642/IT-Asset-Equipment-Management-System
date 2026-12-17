@@ -24,11 +24,12 @@ export async function signIn(email, password) {
     return normalizeUser(response.data.user);
 }
 
-export async function register(fullName, email, password) {
+export async function register(fullName, email, password, role) {
     const response = await api.post("/auth/register", {
         full_name: fullName,
         email,
         password,
+        role,
     });
     return response.data;
 }
