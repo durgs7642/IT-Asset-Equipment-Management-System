@@ -38,7 +38,7 @@ const registerSchema = z.object({
             (value) => Buffer.byteLength(value, "utf8") <= 72,
             "Password must not exceed 72 UTF-8 bytes."
         ),
-    role: z.literal("EMPLOYEE").default("EMPLOYEE"),
+    role: z.enum(["ADMIN", "IT_MANAGER", "IT_SUPPORT", "EMPLOYEE"]).default("EMPLOYEE"),
 });
 
 export const register = async (req, res, next) => {
@@ -75,11 +75,16 @@ export const register = async (req, res, next) => {
         transactionStarted = true;
 
         const userResult = await client.query(
-            `INSERT INTO users (full_name, email, password_hash)
-             VALUES ($1, $2, $3)
+            `INSERT INTO users (full_name, email, password_hash, requested_role)
+             VALUES ($1, $2, $3, $4)
              ON CONFLICT (LOWER(email)) DO NOTHING
              RETURNING id`,
-            [validation.data.full_name, email, passwordHash]
+            [
+                validation.data.full_name,
+                email,
+                passwordHash,
+                validation.data.role,
+            ]
         );
 
         if (userResult.rowCount === 0) {
@@ -103,7 +108,9 @@ export const register = async (req, res, next) => {
 
         return res.status(201).json({
             success: true,
-            message: "Account created. You can now sign in.",
+            message: validation.data.role === "EMPLOYEE"
+                ? "Account created. You can now sign in."
+                : "Account created with Employee access. Your elevated role request has been saved for administrator review.",
         });
     } catch (error) {
         if (transactionStarted) {

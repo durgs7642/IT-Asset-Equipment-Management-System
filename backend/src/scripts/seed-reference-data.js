@@ -9,9 +9,7 @@ const SEEDS_DIRECTORY = new URL(
   import.meta.url
 );
 
-/**
- * Read seed SQL files in sequential order.
- */
+
 const getSeedFiles = async () => {
   const files = await fs.readdir(SEEDS_DIRECTORY);
 
@@ -22,9 +20,7 @@ const getSeedFiles = async () => {
   return seedFiles;
 };
 
-/**
- * Create seed execution history table.
- */
+
 const createSeedHistoryTable = async (client) => {
   await client.query(`
     CREATE TABLE IF NOT EXISTS seed_runs (
@@ -35,9 +31,7 @@ const createSeedHistoryTable = async (client) => {
   `);
 };
 
-/**
- * Execute a single seed file.
- */
+
 const executeSeed = async (client, file) => {
   const result = await client.query(
     `SELECT id FROM seed_runs WHERE name = $1`,
@@ -78,9 +72,7 @@ const executeSeed = async (client, file) => {
   }
 };
 
-/**
- * Main seed runner.
- */
+
 const runSeeds = async () => {
   const client = await pool.connect();
 
