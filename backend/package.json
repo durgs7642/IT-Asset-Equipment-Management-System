@@ -9,7 +9,7 @@
     "start": "node src/server.js",
     "db:migrate": "node src/scripts/migrate.js",
     "db:seed": "node src/scripts/seed-reference-data.js",
-    "seed:admin": "node src/scripts/seed-admin.js"
+    "seed:accounts": "node src/scripts/seed-accounts.js"
   },
   "keywords": [],
   "author": "",
