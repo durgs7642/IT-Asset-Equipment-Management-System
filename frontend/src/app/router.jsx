@@ -5,6 +5,7 @@ import RequireRole from "@/components/layout/RequireRole";
 import { navigationItems, roleCodes } from "@/components/layout/navigation";
 import DashboardPage from "@/features/dashboard/pages/DashboardPage";
 import ModulePlaceholder from "@/components/layout/ModulePlaceholder";
+import DashboardRoleResolver from "@/features/dashboard/pages/DashboardRoleResolver";
 
 const moduleRoutes = navigationItems
   .filter((item) => item.path !== "/dashboard")
@@ -31,7 +32,7 @@ export const router = createBrowserRouter([
         path: "dashboard",
         element: (
           <RequireRole allowedRoles={roleCodes}>
-            <DashboardPage />
+            <DashboardRoleResolver />
           </RequireRole>
         ),
       },
