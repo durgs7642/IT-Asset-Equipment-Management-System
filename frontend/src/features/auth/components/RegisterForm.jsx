@@ -9,25 +9,21 @@ const roleOptions = [
     value: "ADMIN",
     name: "Administrator",
     description: "Manage users, departments, asset categories, permissions, and system settings.",
-    selectable: false,
   },
   {
     value: "IT_MANAGER",
     name: "IT Manager",
     description: "Manage the complete asset inventory, approve allocation requests, and monitor asset status.",
-    selectable: false,
   },
   {
     value: "IT_SUPPORT",
     name: "IT Support Staff",
     description: "Handle asset assignments, maintenance requests, repairs, and equipment returns.",
-    selectable: false,
   },
   {
     value: "EMPLOYEE",
     name: "Employee",
     description: "View assigned assets, submit equipment requests, and report technical issues.",
-    selectable: true,
   },
 ];
 
@@ -114,12 +110,12 @@ function RegisterForm({ error, submitting, onSubmit, onShowLogin }) {
           <fieldset className="auth-role-field">
             <legend className="auth-role-legend">Choose your role</legend>
             <p className="auth-role-help">
-              Elevated roles are assigned by an administrator after registration.
+              Elevated roles are requests. New accounts start with Employee access until an administrator approves the request.
             </p>
             <div className="auth-role-options">
               {roleOptions.map((option) => (
                 <label
-                  className={`auth-role-option${option.selectable ? "" : " is-disabled"}`}
+                  className="auth-role-option"
                   htmlFor={`role-${option.value}`}
                   key={option.value}
                 >
@@ -129,15 +125,11 @@ function RegisterForm({ error, submitting, onSubmit, onShowLogin }) {
                     name="role"
                     value={option.value}
                     checked={role === option.value}
-                    disabled={!option.selectable}
                     onChange={() => setRole(option.value)}
                   />
                   <span className="auth-role-copy">
                     <span className="auth-role-name">{option.name}</span>
                     <span className="auth-role-description">{option.description}</span>
-                    {!option.selectable && (
-                      <span className="auth-role-restriction">Admin assignment required</span>
-                    )}
                   </span>
                 </label>
               ))}
@@ -146,7 +138,7 @@ function RegisterForm({ error, submitting, onSubmit, onShowLogin }) {
 
           {error && <p className="auth-error" role="alert">{error}</p>}
 
-          <Button className="auth-submit" type="submit" disabled={submitting}>
+          <Button className="auth-submit" type="submit">
             {submitting ? "Creating account..." : "Create account"}
           </Button>
         </form>

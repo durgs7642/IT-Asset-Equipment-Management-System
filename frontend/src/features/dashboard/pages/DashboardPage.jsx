@@ -13,13 +13,13 @@ function DashboardPage() {
         <h2 className="m-0 text-[clamp(24px,3vw,30px)] font-bold leading-tight tracking-tight text-foreground">
           Welcome back, {user.fullName}
         </h2>
-        <p className="mb-0 mt-2.5 max-w-[620px] text-sm leading-relaxed text-muted-foreground">
+        <p className="mb-0 mt-2.5 max-w-155 text-sm leading-relaxed text-muted-foreground">
           Your IT asset workspace is ready. Choose a section from the navigation to get started.
         </p>
       </header>
 
       <section
-        className="max-w-[760px] rounded-xl border border-border bg-card p-6 shadow-sm"
+        className="max-w-190 rounded-xl border border-border bg-card p-6 shadow-sm"
         aria-labelledby="dashboard-ready-title"
       >
         <div>
@@ -29,7 +29,7 @@ function DashboardPage() {
           <h3 className="m-0 text-lg font-semibold text-foreground" id="dashboard-ready-title">
             Your workspace is set up
           </h3>
-          <p className="mb-0 mt-2 max-w-[600px] text-sm leading-relaxed text-muted-foreground">
+          <p className="mb-0 mt-2 max-w-150 text-sm leading-relaxed text-muted-foreground">
             Navigation is tailored to your role. Asset, allocation, request, and
             maintenance screens will appear here as those modules are built.
           </p>
