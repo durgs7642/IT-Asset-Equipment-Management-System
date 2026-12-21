@@ -1,8 +1,17 @@
+
 import "dotenv/config";
 
 import bcrypt from "bcrypt";
 import { z } from "zod";
-import { pool } from "../config/db.js";
+import { pool } from "../src/config/db.js";
+
+import {
+    acquireSeedLock,
+    findAccountByEmail,
+    findRoleByCode,
+    createAccount,
+    assignRole,
+} from "../src/models/accountModel.js";
 
 const accountSchema = z.object({
     name: z.string().trim().min(1).max(160),
@@ -40,8 +49,13 @@ function getAccountsFromEnvironment() {
         };
     });
 
-    if (new Set(accounts.map((account) => account.email)).size !== accounts.length) {
-        throw new Error("Each seeded account must use a different email address.");
+    if (
+        new Set(accounts.map((account) => account.email)).size !==
+        accounts.length
+    ) {
+        throw new Error(
+            "Each seeded account must use a different email address."
+        );
     }
 
     return accounts;
@@ -50,6 +64,7 @@ function getAccountsFromEnvironment() {
 async function seedAccounts() {
     const accounts = getAccountsFromEnvironment();
     const client = await pool.connect();
+
     let transactionStarted = false;
 
     try {
@@ -57,28 +72,16 @@ async function seedAccounts() {
         transactionStarted = true;
 
         for (const account of accounts) {
-            await client.query(
-                "SELECT pg_advisory_xact_lock(hashtext($1)::bigint)",
-                [`${account.role}-seed:${account.email}`]
+            await acquireSeedLock(
+                client,
+                `${account.role}-seed:${account.email}`
             );
 
-            const existingResult = await client.query(
-                `SELECT
-                    u.id,
-                    u.is_active,
-                    EXISTS (
-                        SELECT 1
-                        FROM user_roles ur
-                        JOIN roles r ON r.id = ur.role_id
-                        WHERE ur.user_id = u.id AND r.code = $2
-                    ) AS has_role
-                 FROM users u
-                 WHERE LOWER(u.email) = $1
-                 FOR UPDATE`,
-                [account.email, account.role]
+            const existingUser = await findAccountByEmail(
+                client,
+                account.email,
+                account.role
             );
-
-            const existingUser = existingResult.rows[0];
 
             if (existingUser) {
                 if (!existingUser.is_active || !existingUser.has_role) {
@@ -87,60 +90,53 @@ async function seedAccounts() {
                     );
                 }
 
-                console.log(`${account.role} account already exists; no changes made.`);
+                console.log(
+                    `${account.role} account already exists; no changes made.`
+                );
+
                 continue;
             }
 
-            const roleResult = await client.query(
-                "SELECT id FROM roles WHERE code = $1 LIMIT 1",
-                [account.role]
-            );
+            const role = await findRoleByCode(client, account.role);
 
-            if (roleResult.rowCount === 0) {
+            if (!role) {
                 throw new Error(
                     `${account.role} role is missing; run npm run db:seed first.`
                 );
             }
 
-            const passwordHash = await bcrypt.hash(account.password, 12);
-            const userResult = await client.query(
-                `INSERT INTO users (
-                    full_name,
-                    email,
-                    password_hash,
-                    is_active,
-                    requested_role
-                 )
-                 VALUES ($1, $2, $3, TRUE, $4)
-                 RETURNING id`,
-                [
-                    account.name,
-                    account.email,
-                    passwordHash,
-                    account.role,
-                ]
+            const passwordHash = await bcrypt.hash(
+                account.password,
+                12
             );
 
-            await client.query(
-                `INSERT INTO user_roles (user_id, role_id)
-                 VALUES ($1, $2)`,
-                [userResult.rows[0].id, roleResult.rows[0].id]
-            );
+            const user = await createAccount(client, {
+                ...account,
+                passwordHash,
+            });
+
+            await assignRole(client, user.id, role.id);
         }
 
         await client.query("COMMIT");
         transactionStarted = false;
+
         console.log("Account seeding completed successfully.");
+
     } catch (error) {
         if (transactionStarted) {
             try {
                 await client.query("ROLLBACK");
             } catch (rollbackError) {
-                console.error("Could not roll back account seed:", rollbackError.message);
+                console.error(
+                    "Could not roll back account seed:",
+                    rollbackError.message
+                );
             }
         }
 
         throw error;
+
     } finally {
         client.release();
     }

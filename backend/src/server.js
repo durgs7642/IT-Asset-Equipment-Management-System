@@ -12,6 +12,7 @@ import authRoutes from "./routes/auth.routes.js";
 
 import { authenticate } from "./middleware/authenticate.js";
 import { authorizeRoles } from "./middleware/authorizeRoles.js";
+import departmentRoutes from "./routes/department.routes.js";
 
 
 const app = express();
@@ -61,7 +62,7 @@ app.get("/api/health/db", async (req, res, next) => {
 
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/admin/departments", departmentRoutes);
 
 
 app.get(

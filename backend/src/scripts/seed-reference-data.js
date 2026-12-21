@@ -4,6 +4,12 @@ import "dotenv/config";
 import fs from "node:fs/promises";
 import { pool } from "../config/db.js";
 
+import {
+  createSeedHistoryTable,
+  isSeedExecuted,
+  recordSeedExecution,
+} from "../src/models/seedModel.js";
+
 const SEEDS_DIRECTORY = new URL(
   "../../database/seeds/",
   import.meta.url
@@ -13,32 +19,16 @@ const SEEDS_DIRECTORY = new URL(
 const getSeedFiles = async () => {
   const files = await fs.readdir(SEEDS_DIRECTORY);
 
-  const seedFiles = files
+  return files
     .filter((file) => file.endsWith(".sql"))
     .sort();
-
-  return seedFiles;
 };
 
-
-const createSeedHistoryTable = async (client) => {
-  await client.query(`
-    CREATE TABLE IF NOT EXISTS seed_runs (
-      id BIGSERIAL PRIMARY KEY,
-      name VARCHAR(255) NOT NULL UNIQUE,
-      executed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    );
-  `);
-};
-
-
+ 
 const executeSeed = async (client, file) => {
-  const result = await client.query(
-    `SELECT id FROM seed_runs WHERE name = $1`,
-    [file]
-  );
+  const alreadyExecuted = await isSeedExecuted(client, file);
 
-  if (result.rowCount > 0) {
+  if (alreadyExecuted) {
     console.log(`Already executed, skipping: ${file}`);
     return;
   }
@@ -51,14 +41,11 @@ const executeSeed = async (client, file) => {
   await client.query("BEGIN");
 
   try {
-    // Execute all SQL statements in this seed file.
+   
     await client.query(sql);
 
-    // Record successful execution.
-    await client.query(
-      `INSERT INTO seed_runs (name) VALUES ($1)`,
-      [file]
-    );
+  
+    await recordSeedExecution(client, file);
 
     await client.query("COMMIT");
 
@@ -94,13 +81,15 @@ const runSeeds = async () => {
       await executeSeed(client, file);
     }
 
-    console.log("All reference data seeds completed successfully.");
+    console.log(
+      "All reference data seeds completed successfully."
+    );
   } finally {
     client.release();
   }
 };
 
-// Run the seed process.
+
 runSeeds()
   .catch((error) => {
     console.error("Seeding failed:", error.message);
