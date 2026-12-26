@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { ChevronLeft, ChevronRight, PackageCheck } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { getNavigationForRoles } from "./navigation";
+import { getNavigationForRoles, roleCodes } from "./navigation";
 
 function AppSidebar({
   roles,
@@ -11,8 +11,13 @@ function AppSidebar({
   onToggleCollapsed,
   onNavigate,
 }) {
+
   const items = getNavigationForRoles(roles);
   const groups = [...new Set(items.map((item) => item.group))];
+
+  const primaryRole = roleCodes.find((role) =>
+    roles.includes(role)
+  );
 
   return (
     <aside
@@ -55,9 +60,9 @@ function AppSidebar({
             </h2>
             {items.filter((item) => item.group === group).map((item) => {
               const Icon = item.icon;
-              const label = roles.includes("EMPLOYEE") && item.employeeLabel
-                ? item.employeeLabel
-                : item.label;
+              const label = primaryRole === "EMPLOYEE" && item.employeeLabel
+                            ? item.employeeLabel
+                            : item.label;
 
               return (
                 <NavLink

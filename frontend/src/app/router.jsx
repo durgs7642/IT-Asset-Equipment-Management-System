@@ -3,20 +3,29 @@ import AuthPage from "@/features/auth/pages/AuthPage";
 import ProtectedLayout from "@/components/layout/ProtectedLayout";
 import RequireRole from "@/components/layout/RequireRole";
 import { navigationItems, roleCodes } from "@/components/layout/navigation";
-import DashboardPage from "@/features/dashboard/pages/DashboardPage";
 import ModulePlaceholder from "@/components/layout/ModulePlaceholder";
 import DashboardRoleResolver from "@/features/dashboard/pages/DashboardRoleResolver";
+import DepartmentsPage from "@/features/departments/pages/DepartmentsPage";
+
+
+
+const modulePages = {
+  "/departments":DepartmentsPage,
+}
 
 const moduleRoutes = navigationItems
   .filter((item) => item.path !== "/dashboard")
-  .map((item) => ({
-    path: item.path.slice(1),
-    element: (
-      <RequireRole allowedRoles={item.roles}>
-        <ModulePlaceholder title={item.title} />
-      </RequireRole>
-    ),
-  }));
+  .map((item) => {
+    const PageComponent = modulePages[item.path];
+    return {
+      path: item.path.slice(1),
+      element: (
+        <RequireRole allowedRoles={item.roles}>
+          {PageComponent ? ( <PageComponent />) : ( <ModulePlaceholder title={item.title} /> )}
+        </RequireRole>
+      ),
+    };
+  });
 
 export const router = createBrowserRouter([
   {

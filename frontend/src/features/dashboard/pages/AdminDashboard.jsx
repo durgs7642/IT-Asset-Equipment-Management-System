@@ -18,7 +18,7 @@ import DashboardEmptyState from "../components/DashboardEmptyState";
 function AdminDashboard() {
     const { user } = useAuth();
 
-    const stats = [
+    const   stats = [
         {
             key: "totalUsers",
             label: "Total Users",

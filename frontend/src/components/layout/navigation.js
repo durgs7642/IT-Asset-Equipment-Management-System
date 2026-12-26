@@ -74,7 +74,7 @@ export const navigationItems = [
     label: "Employees",
     group: "Administration",
     icon: Users,
-    roles: ["ADMIN", "IT_MANAGER", "IT_SUPPORT"],
+    roles: ["ADMIN"],
     description: "View employee records and their assigned assets.",
   },
   {
@@ -84,7 +84,7 @@ export const navigationItems = [
     group: "Administration",
     icon: Building2,
     roles: ["ADMIN"],
-    description: "Organize employees by department.",
+    description: "Manage organizational departments",
   },
   {
     path: "/categories",

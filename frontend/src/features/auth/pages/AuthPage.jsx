@@ -11,7 +11,7 @@ function AuthPage() {
 
   async function handleRegistration(fullName, email, password, role) {
     const registered = await register(fullName, email, password, role);
-
+    
     if (registered) {
       setShowRegistration(false);
     }

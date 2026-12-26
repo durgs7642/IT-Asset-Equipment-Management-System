@@ -55,7 +55,7 @@ function ITSupportDashboard() {
             eyebrow="IT SUPPORT WORKSPACE"
             description="Manage maintenance requests, equipment repairs, employee handovers and asset returns."
             stats={stats}
-        >
+            >
             <DashboardPanel
                 title="Maintenance Queue"
                 description="Review open issues and assigned repair tasks."
