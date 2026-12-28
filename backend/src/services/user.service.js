@@ -20,6 +20,7 @@ import {
     updateUserStatusSchema,
     updateUserRolesSchema
 } from "../validators/user.validator.js";
+import { th } from "zod/v4/locales";
 
 
 
@@ -31,11 +32,15 @@ const validateDepartment = async (departmentId) => {
     const department = await findDepartmentById(departmentId);
 
     if(!department){
-        throw new Error("Department not found");
+        const error =  new Error("Department not found");
+        error.statusCode = 404;
+        throw error;
     }
 
     if(!department.is_active){
-        throw new Error("cannot assign an inactive department");
+        const error =  new Error("cannot assign an inactive department");
+        error.statusCode = 400;
+        throw error;
     }
 };
 
@@ -44,7 +49,9 @@ const validateRoles = async (roleCodes) => {
     const roles = await findRolesByCodes(roleCodes);
 
     if(roles.length !== roleCodes.length){
-        throw new Error("One or more selected roles are invalid");
+        const error = new Error("One or more selected roles are invalid");
+        error.statusCode = 400;
+        throw error;
     }
 
     return roles;
@@ -61,7 +68,9 @@ export const getUser = async (userId) => {
     const user = await findUserById(userId);
 
     if(!user) {
-        throw new Error("Employee not found");
+        const error = new Error("Employee not found");
+        error.statusCode = 404;
+        throw error;
     }
 
     return user;
@@ -128,16 +137,22 @@ export const editUser = async (userId, data) => {
     const existingUser = await findUserById(userId);
 
     if(!existingUser){
-        throw new Error("Employee not found");
+        const error = new Error("Employee not found");
+        error.statusCode = 404;
+        throw error;
     }
 
     const duplicateEmail =  await findUserByEmail(email, userId);
 
     if(duplicateEmail) {
-        throw new Error("An employee with this email already exists");
+        const error = new Error("An employee with this email already exists");
+        error.statusCode = 409;
+        throw error;
     }
 
-    await validateDepartment(department_id);
+    if (department_id !== existingUser.department_id) {
+        await validateDepartment(department_id);
+    }
 
     await updateUser(userId, {
         employeeCode: employee_code,
@@ -163,7 +178,9 @@ export const changeUserStatus = async (userId, data) => {
     const existingUser = await findUserById(userId);
 
     if(!existingUser){
-        throw new Error("Employee not found")
+        const error = new Error("Employee not found");
+        error.statusCode = 404;
+        throw error;
     }
 
     return await updateUserStatus(userId, validation.data.is_active);
@@ -183,7 +200,9 @@ export const changeUserRoles = async (userId, data, adminId) => {
     const existingUser = await findUserById(userId);
 
     if(!existingUser){
-        throw new Error("Employee not found");
+        const error = new Error("Employee not found");
+        error.statusCode = 404;
+        throw error;
     }
 
     const roleRecords = await validateRoles(validation.data.roles);

@@ -1,4 +1,4 @@
-import { decodeAsync } from "zod";
+
 import { pool } from "../config/db.js";
 
 export const findAllDepartments = async () => {

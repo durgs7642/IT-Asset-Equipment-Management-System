@@ -1,4 +1,4 @@
-import { success } from "zod";
+
 import {
     getUsers,
     getUser,
@@ -7,56 +7,35 @@ import {
     changeUserStatus,
     changeUserRoles,
 } from "../services/user.service.js";
-import { ca, tr } from "zod/v4/locales";
+
 
 
 const handleUserError = (res, error, defaultMessage) => {
+    if (error.code === "23505") {
+        return res.status(409).json({
+            success: false,
+            message:
+                "An employee with this email or employee code already exists",
+        });
+    }
+
+    if ([400, 404, 409].includes(error.statusCode)) {
+        return res.status(error.statusCode).json({
+            success: false,
+            message: error.message,
+            ...(error.details && {
+                errors: error.details,
+            }),
+        });
+    }
 
     console.error(defaultMessage, error);
-
-    if(error.code === "23505"){
-        return res.status(409).json({
-            success: false,
-            message: "An employee with this email or employee code already exists",
-        });
-    }
-
-    if (error.statusCode === 409) {
-        return res.status(409).json({
-            success: false,
-            message: error.message,
-        });
-    }
-
-    if(error.message === "Department not found"){
-        return res.status(404).json({
-            success: false,
-            message: error.message,
-        });
-    }
-
-    if(
-        error.statusCode === 400 || 
-        error.message === "Invalide employee data" ||
-        error.message === "Invalid account status" ||
-        error.message === "Invalid role data" ||
-        error.message === "An employee with this email already exists" || 
-        error.message === "Cannot assign an inactive department" || 
-        error.message === "One or more selected role invalid"
-    ) {
-        return res.status(400).json({
-            success: false,
-            message: error.message,
-            ...(error.details && { errors: error.details}),
-        });
-    }
 
     return res.status(500).json({
         success: false,
         message: defaultMessage,
     });
 };
-
 
 export const getAllUsers = async (req, res) => {
     try {

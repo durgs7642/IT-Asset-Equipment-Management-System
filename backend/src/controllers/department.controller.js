@@ -1,5 +1,4 @@
 
-import { success } from 'zod';
 import {
     getDepartments,
     getDepartment,
@@ -7,7 +6,7 @@ import {
     editDepartment,
     changeDepartmentstatus,
 } from '../services/department.service.js';
-import { fa } from 'zod/v4/locales';
+
 
 export const getAllDepartments = async (req, res) => {
     try{
