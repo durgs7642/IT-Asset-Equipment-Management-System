@@ -37,7 +37,8 @@ export const navigationItems = [
     employeeLabel: "My Assets",
     group: "Management",
     icon: Package,
-    roles: roleCodes,
+    // roles: roleCodes,
+    roles: ["ADMIN", "IT_MANAGER", "IT_SUPPORT"],
     description: "Browse and manage asset records.",
   },
   {

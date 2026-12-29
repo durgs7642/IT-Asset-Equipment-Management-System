@@ -40,3 +40,12 @@ export const updateCategoryStatus = async ( categoryId, payload) => {
 
     return response.data;
 }
+
+export const getActiveCategories = async () => {
+
+    const response = await api.get(
+        "/categories/active"
+    );
+
+    return response.data;
+};
