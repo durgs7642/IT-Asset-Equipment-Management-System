@@ -6,6 +6,7 @@ import { authorizeRoles } from "../middleware/authorizeRoles.js";
 import {
     getAllCategories,
     getCategoryDetails,
+    getActiveCategoryList,
     createNewCategory,
     updateCategoryDetails,
     updateCategoryActiveStatus,
@@ -13,7 +14,16 @@ import {
 
 const router = express.Router();
 
-router.use( authenticate, authorizeRoles("ADMIN"));
+router.use(authenticate);
+
+router.get(
+    "/active",
+    authorizeRoles("ADMIN", "IT_MANAGER"),
+    getActiveCategoryList
+);
+
+
+router.use(authorizeRoles("ADMIN"));
 
 router.get("/", getAllCategories);
 router.get("/:id", getCategoryDetails);

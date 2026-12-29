@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
     getCategories,
     getCategory,
+    getActiveCategories,
     addCategory,
     editCategory,
     changeCategoryStatus,
@@ -62,6 +63,22 @@ export const getAllCategories = async (req, res) => {
         return handleControllerError(res, error);
     }
 }
+
+export const getActiveCategoryList = async (req, res) => {
+
+    try {
+
+        const categories = await getActiveCategories();
+
+        return res.status(200).json({
+            success: true,
+            data: categories,
+        });
+
+    } catch (error) {
+        return handleControllerError(res, error);
+    }
+};
 
 
 export const getCategoryDetails = async (req, res) => {

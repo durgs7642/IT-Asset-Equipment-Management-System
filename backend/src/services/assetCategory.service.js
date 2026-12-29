@@ -1,13 +1,14 @@
-import { ca } from "zod/v4/locales";
+
 import {
     findAllCategories,
     findCategoryById,
     findCategoryByName,
+    findActiveCategories,
     createCategory,
     updateCategory,
     updateCategoryStatus,
 } from "../models/assetCategoryModel.js";
-import { editDepartment } from "./department.service.js";
+
 
 const createServiceError = (message, statusCode) => {
     const error = new Error(message);
@@ -50,6 +51,10 @@ export const getCategory = async (categoryId) => {
     return await validateCategoryExists(categoryId);
 }
 
+export const getActiveCategories = async () => {
+
+    return await findActiveCategories();
+};
 
 export const addCategory = async (name, description) => {
     await validateUniqueCategoryName(name);

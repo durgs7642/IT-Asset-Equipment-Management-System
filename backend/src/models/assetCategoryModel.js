@@ -97,6 +97,24 @@ export const updateCategory = async (categoryId, name, description) => {
     return result.rows[0] || null;
 }
 
+export const findActiveCategories = async () => {
+
+    const result = await pool.query(
+        `
+        SELECT
+            id,
+            name
+        FROM asset_categories
+
+        WHERE is_active = TRUE
+
+        ORDER BY name ASC
+        `
+    );
+
+    return result.rows;
+};
+
 export const updateCategoryStatus = async (categoryId, isActive) => {
     const result = await pool.query(
         `UPDATE asset_categories
