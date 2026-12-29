@@ -6,12 +6,15 @@ import { navigationItems, roleCodes } from "@/components/layout/navigation";
 import ModulePlaceholder from "@/components/layout/ModulePlaceholder";
 import DashboardRoleResolver from "@/features/dashboard/pages/DashboardRoleResolver";
 import DepartmentsPage from "@/features/departments/pages/DepartmentsPage";
-
+import UsersPage from "@/features/users/pages/UsersPage";
+import CategoriesPage from "@/features/assetCategories/pages/CategoriesPage";
 
 
 const modulePages = {
-  "/departments":DepartmentsPage,
-}
+  "/departments": DepartmentsPage,
+  "/employees": UsersPage,
+  "/categories": CategoriesPage,
+};
 
 const moduleRoutes = navigationItems
   .filter((item) => item.path !== "/dashboard")
