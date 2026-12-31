@@ -32,6 +32,7 @@ export const useAssets = () => {
         ASSET_MANAGE_ROLES.includes(role)
     );
 
+
     const [assets, setAssets] = useState([]);
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);

@@ -16,6 +16,8 @@ import departmentRoutes from "./routes/department.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import assetCategoryRoutes from "./routes/assetCategory.routes.js";
 import assetRoutes from "./routes/asset.routes.js";
+import equipmentRequestRoutes from "./routes/equipmentRequest.routes.js";
+
 
 
 const app = express();
@@ -69,6 +71,8 @@ app.use("/api/admin/departments", departmentRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/categories", assetCategoryRoutes);
 app.use("/api/assets", assetRoutes);
+app.use("/api/equipment-requests", equipmentRequestRoutes);
+
 
 app.get(
     "/api/admin/check",

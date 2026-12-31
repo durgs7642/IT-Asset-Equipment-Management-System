@@ -9,12 +9,15 @@ import DepartmentsPage from "@/features/departments/pages/DepartmentsPage";
 import UsersPage from "@/features/users/pages/UsersPage";
 import CategoriesPage from "@/features/assetCategories/pages/CategoriesPage";
 import AssetsPage from "@/features/assets/pages/AssetsPage";
+import EquipmentRequestsPage from "@/features/equipmentRequests/pages/EquipmentRequestsPage";
+
 
 const modulePages = {
   "/departments": DepartmentsPage,
   "/employees": UsersPage,
   "/categories": CategoriesPage,
   "/assets": AssetsPage,
+  "/requests": EquipmentRequestsPage,
 };
 
 const moduleRoutes = navigationItems

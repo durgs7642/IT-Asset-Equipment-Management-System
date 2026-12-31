@@ -199,6 +199,7 @@ const AssetsPage = () => {
         changeAssetStatus,
     } = useAssets();
 
+    
 
     const [searchQuery, setSearchQuery] = useState("");
     const [categoryFilter, setCategoryFilter] = useState("all");
