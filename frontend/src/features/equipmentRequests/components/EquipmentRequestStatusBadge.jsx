@@ -1,7 +1,7 @@
 
 import { Badge } from "@/components/ui/badge.jsx";
 
-import { REQUEST_STATUS_CONFIG } from "../equipmentRequestUtils.js";
+import { REQUEST_STATUS_CONFIG } from "../utils/equipmentRequestUtils";
 
 const EquipmentRequestStatusBadge = ({ status }) => {
     const config = REQUEST_STATUS_CONFIG[status];

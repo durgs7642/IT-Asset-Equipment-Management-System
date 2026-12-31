@@ -18,7 +18,7 @@ import {
 
 import {
     getActiveCategories,
-} from "@/features/assetCategories/assetCategoryApi.jsx";
+} from "@/features/assetCategories/assetCategoryApi.js";
 
 
 const REQUEST_VIEW_ALL_ROLES = [

@@ -18,7 +18,7 @@ router.use(authenticate);
 
 router.get(
     "/active",
-    authorizeRoles("ADMIN", "IT_MANAGER"),
+    authorizeRoles("ADMIN", "IT_MANAGER", "IT_SUPPORT", "EMPLOYEE"),
     getActiveCategoryList
 );
 

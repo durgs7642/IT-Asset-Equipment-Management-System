@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button.jsx";
 
 import EquipmentRequestStatusBadge from "./EquipmentRequestStatusBadge.jsx";
 
-import { getRequestTypeLabel, formatDate} from "../equipmentRequestUtils.js";
+import { getRequestTypeLabel, formatDate} from "../utils/equipmentRequestUtils.js";
 
 import {
     DropdownMenu,

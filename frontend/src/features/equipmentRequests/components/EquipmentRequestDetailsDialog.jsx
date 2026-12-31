@@ -23,7 +23,7 @@ import EquipmentRequestStatusBadge from "./EquipmentRequestStatusBadge.jsx";
 import {
     getRequestTypeLabel,
     formatDateTime,
-} from "../equipmentRequestUtils.js";
+} from "../utils/equipmentRequestUtils.js";
 
 
 const DetailField = ({

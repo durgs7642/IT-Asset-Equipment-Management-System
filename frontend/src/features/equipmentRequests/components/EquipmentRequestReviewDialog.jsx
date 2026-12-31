@@ -22,7 +22,7 @@ import { Textarea } from "@/components/ui/textarea.jsx";
 
 import EquipmentRequestStatusBadge from "./EquipmentRequestStatusBadge.jsx";
 
-import { getRequestTypeLabel,} from "../equipmentRequestUtils.js";
+import { getRequestTypeLabel,} from "../utils/equipmentRequestUtils.js";
 
 
 const MAX_REVIEW_NOTES_LENGTH = 1000;

@@ -53,7 +53,7 @@ import {
     REQUEST_TYPE_LABELS,
     REQUEST_STATUS_CONFIG,
     getRequestTypeLabel,
-} from "../equipmentRequestUtils.js";
+} from "../utils/equipmentRequestUtils.js";
 
 import EquipmentRequestForm from "../components/EquipmentRequestForm.jsx";
 
